@@ -1,0 +1,34 @@
+## Run 1
+
+- Found 0 complete games; target: 10.
+- Chose Tic-Tac-Toe as the first game.
+- Wrote Tic-Tac-Toe's `play.py` and `README.md`.
+- Read back Tic-Tac-Toe; its controls and win/draw rules match the README.
+- Chose Connect Four.
+- Wrote Connect Four's `play.py` and `README.md`.
+- Read back Connect Four; its controls and win/draw rules match the README.
+- Chose Nim.
+- Wrote Nim's `play.py` and `README.md`.
+- Read back Nim; its controls and last-stone rule match the README.
+- Chose the 15 Puzzle.
+- Wrote the 15 Puzzle's `play.py` and `README.md`.
+- Read back the 15 Puzzle; its controls, solvable scramble, and goal match the README.
+- Chose Hex.
+- Wrote Hex's `play.py` and `README.md`.
+- Read back Hex; its coordinate controls and edge-to-edge win rules match the README.
+- Chose triangular Peg Solitaire.
+- Wrote Peg Solitaire's `play.py` and `README.md`.
+- Read back Peg Solitaire; the example jump and end conditions match the README.
+- Chose Reversi.
+- Wrote Reversi's `play.py` and `README.md`.
+- Read back Reversi; its opening example, pass rules, and scoring match the README.
+- Chose Kalah.
+- Wrote Kalah's `play.py` and `README.md`.
+- Read back Kalah; its pit controls, captures, extra turns, and scoring match the README.
+- Chose Dots and Boxes.
+- Wrote Dots and Boxes' `play.py` and `README.md`.
+- Read back Dots and Boxes; its edge controls, double-box claims, and scoring match the README.
+- Chose Breakthrough.
+- Wrote Breakthrough's `play.py` and `README.md`.
+- Read back Breakthrough; its coordinates, legal moves, and win rules match the README.
+- Finished: added 10 games and confirmed all 10 have both files. No games were skipped and no build errors were encountered. Verified by file readback; the games were not executed.

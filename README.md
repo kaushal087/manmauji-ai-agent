@@ -15,7 +15,8 @@ Manmauji is a GitHub Copilot agent that builds classic board games.
 
 4. Approve this repository folder when it first asks to read or edit files
    (see [Let it run without prompts](#let-it-run-without-prompts)).
-5. Watch progress in `logs/manmauji-log.md`. When it finishes, play a game:
+5. Watch progress live in Copilot Chat. A record is also saved in
+   `logs/manmauji-log.md`. When it finishes, play a game:
 
    ```sh
    cd games/<game-folder>
@@ -30,29 +31,39 @@ and a `README.md` explaining how to run it with `python3`. Run it again to
 continue or add more games. It chooses the games without asking for approval;
 normal Copilot permission prompts still apply.
 
-Each run appends a numbered section to `logs/manmauji-log.md` with its major
-steps: the starting game count, each game chosen and written, verification
-results, problems, and a final summary.
+Each run shows major steps in chat as they happen: the starting game count and
+target, each game chosen and written, verification results, and any problems or
+skipped games. Those updates and the final summary are also appended to a
+numbered section in `logs/manmauji-log.md`.
 
-The [agent profile](.github/agents/manmauji.agent.md) enables only read,
-search, and edit tools. In Copilot, `edit` covers creating new files and
-folders as well as changing existing files. The
-[skill](.github/skills/manmauji/SKILL.md) limits
-its edits to new game folders and the log by instruction, not by an OS sandbox.
+The [agent profile](.github/agents/manmauji.agent.md) enables read, search,
+edit, and terminal tools. The file tools can create and change files but not
+folders, so the agent is instructed to use the terminal only for
+`mkdir -p logs` and `mkdir -p games/<game-slug>`. The
+[skill](.github/skills/manmauji/SKILL.md) limits its writes to new game
+folders and the log by instruction. Turn on **Sandbox** (below) so terminal
+commands are also limited at the OS level.
 
 ## Let it run without prompts
 
-Keep the session on **Manual permissions**. When Manmauji first asks to edit
-a file in this repository, open the approval dropdown, select the folder
-option, and choose **Always Allow**. The folder approval covers this Git
-repository, so later edits here won't prompt, while edits outside it still
-will. Read approvals are separate; approve the repository folder for reads the
-same way if prompted. Avoid **Allow all**, which skips prompts everywhere in
-the session.
+1. In the chat input's permissions picker, keep **Manual permissions** and
+   turn on **Sandbox**. Sandboxed terminal commands can write only to this
+   workspace and some developer caches, and they run without a prompt. To make
+   this the default for new sessions, set `chat.agent.sandbox.enabled` to `on`.
+2. When Manmauji first asks to read or edit a file in this repository, open
+   the approval dropdown, select the folder option, and choose **Always
+   Allow**. The folder approval covers this Git repository, so later file
+   edits here won't prompt, while edits outside it still will. Read and edit
+   approvals are separate.
+
+If sandboxing is off, each `mkdir` command prompts unless you approve it. Check
+that the command is a `mkdir -p` under `games/` or `logs/` before approving.
+Avoid **Allow all**, which skips prompts everywhere in the session.
 
 ## Keep it creating games
 
-Approve the repository folder once with **Always Allow**, as described above.
+Approve the repository folder once with **Always Allow** and keep **Sandbox**
+on, as described above.
 That approval also applies to future sessions, so later runs don't prompt for
 work in this repository.
 
