@@ -65,3 +65,5 @@ squares next to empty corners, and tries to keep more legal moves than you.
 When no legal moves remain for either side, the status line announces the
 final count and winner, with a celebration for a win. The score line always
 shows the current disc count. Press **New game** to play again.
+
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.

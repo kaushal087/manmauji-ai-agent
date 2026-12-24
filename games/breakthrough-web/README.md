@@ -45,6 +45,8 @@ Music and sound effects begin after your first click, tap or key press, because 
 
 You win by moving a piece onto your opponent's home row (the tinted far row) or by capturing all of their pieces. In the rare case that a player has no legal move on their turn, that player loses.
 
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.
+
 ## Computer opponent
 
 When you play the computer, you play Ivory. The computer uses alpha-beta search three moves deep, trying captures first. It values advanced stones, stones one step from breaking through, defended stones, and a guarded home row. It always takes an immediate breakthrough and sees threats a couple of moves ahead. A little randomness keeps games varied.

@@ -61,3 +61,5 @@ The game ends when a player connects four, which makes the winning discs glow
 with a burst of light, or when the board is full. The status line names the
 winner or announces a draw, and the score line keeps a running tally. Press
 **New game** to play again.
+
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.

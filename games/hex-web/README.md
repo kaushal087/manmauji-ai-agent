@@ -49,6 +49,8 @@ Music and sound effects begin after your first click, tap or key press, because 
 
 The game ends as soon as a player links their two edges with one unbroken chain, and that player wins. The winning chain lights up. Hex can't end in a draw. A win tally for the session appears below the board.
 
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.
+
 ## Computer opponent
 
 When you play the computer, you play Ruby and it plays Sapphire. It completes a winning chain if it can and blocks your immediate win. Otherwise it scores each empty cell by how much it shortens its own connection distance and lengthens yours. Distances are counted as the number of empty cells still needed. It favours cells on your shortest routes, two-bridge links to its own gems, and the centre. A little randomness keeps games varied. It plays a decent game but isn't a master, so strong patterns like ladders and edge templates can beat it.

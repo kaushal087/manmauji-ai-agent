@@ -43,6 +43,8 @@ Music and sound effects begin after your first click, tap or key press, because 
 
 The puzzle ends when every tile is home. The board shows **SOLVED** with a celebration, and the status line reports your moves and time. The timer starts with your first move. Your best result for each size, with fewest moves first and time as the tie-breaker, is saved in your browser and shown below the board.
 
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.
+
 ## Accessibility
 
 - The status line announces each move and the final result for screen readers.

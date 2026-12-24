@@ -61,3 +61,5 @@ The round ends when someone completes a line, which is drawn across the
 board with a celebration, or when the board fills for a draw. The status
 line announces the result and the score line tracks wins and draws.
 Press **New game** to play again.
+
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.

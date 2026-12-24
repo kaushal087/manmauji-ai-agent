@@ -45,6 +45,8 @@ Music and sound effects begin after your first click, tap or key press, because 
 
 The game ends when no jump is possible anywhere on the board. Your result is the number of marbles left. Two or fewer gets a celebration, and one marble in the centre is the master's finish. The fewest marbles you have left is saved for each start option and shown below the board. Undo works even after the game ends, so you can explore other lines.
 
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.
+
 ## Accessibility
 
 - The status line announces each pick-up, jump, undo and the final result for screen readers.

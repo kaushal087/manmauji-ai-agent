@@ -75,3 +75,6 @@
 
 - Deployed all 10 `games/*-web` folders to Vercel as separate projects with `vercel deploy --prod`. Each production address returned HTTP 200 for `index.html`, `game.js` and `style.css`.
 - Added a "Play online" section with the live address to each `games/*-web/README.md`.
+- Added start and end effects to all 10 browser games. Each new game opens with an animated title reveal and a chime. Each finished game shows a result banner (Victory, Defeat, Draw, Solved, Well played or Game over) with a light sweep, sparkles and a shimmer sound; the banner fades after a few seconds or on click or key press. Reduced motion skips the intro and shows the banner without animation. Each game README documents the effects.
+- Verified the effects in a browser: all 10 games load and restart with no script errors; Tic-Tac-Toe (win, loss and reduced motion), Connect Four (win and dismiss) and Hex (win on the live site) show the correct banners. The banner headline logic was checked against every game's end messages.
+- Redeployed all 10 games to Vercel at the same addresses and confirmed each live `game.js` matches the local file.

@@ -98,6 +98,8 @@
       sfxBus.gain.setTargetAtTime(settings.sound ? 1 : 0, t, 0.02);
     }
     var effects = {
+      start: function (t) { [0, 7, 12, 19].forEach(function (iv, i) { tone(hz(iv + 12), t + i * 0.07, 0.4, "triangle", 0.09, sfxBus); }); hiss(t, 0.35, 0.05, sfxBus, 1800); },
+      finish: function (t) { hiss(t, 0.5, 0.06, sfxBus, 5200); [12, 19, 24].forEach(function (iv, i) { tone(hz(iv + 12), t + 0.04 + i * 0.05, 1.1, "sine", 0.05, sfxBus); }); },
       select: function (t) { tone(hz(24), t, 0.08, "sine", 0.12, sfxBus); },
       move: function (t) { hiss(t, 0.05, 0.22, sfxBus, 1800); tone(hz(7 + Math.floor(Math.random() * 3)), t, 0.07, "triangle", 0.12, sfxBus); },
       shuffle: function (t) { for (var i = 0; i < 8; i++) hiss(t + i * 0.035, 0.04, 0.12, sfxBus, 1400 + i * 200); },
@@ -260,6 +262,7 @@
     g.clearRect(0, 0, W, H);
     render(t / 1000);
     drawParticles();
+    drawStage();
     requestAnimationFrame(frame);
   }
 
@@ -560,6 +563,189 @@
       g.restore();
     }
   }
+
+  /* ===== Start and end effects ===== */
+
+  var stageIntro = null, stageEnd = null, stageWasOver = false, stageAccent = "#ffd166";
+  function stageIsOver() { return !!(solved); }
+  function stageProg(at, dur) { var t = now(); return dur <= 0 ? (t >= at ? 1 : 0) : clamp((t - at) / dur, 0, 1); }
+  function stageEase(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function stageTitle() { return (document.title.split(" · ")[0] || "").toUpperCase(); }
+  function stageLabel() { return ($("restart").textContent || "New game").trim(); }
+  function stageFit(text, weight, size, min, maxW) {
+    g.font = weight + " " + size + "px system-ui, sans-serif";
+    var w = g.measureText(text).width;
+    if (w > maxW) size = Math.max(min, size * maxW / w);
+    g.font = weight + " " + size + "px system-ui, sans-serif";
+    return size;
+  }
+  function stageWrap(text, maxW) {
+    var words = text.split(" "), lines = [], line = "";
+    words.forEach(function (word) {
+      var test = line ? line + " " + word : word;
+      if (line && g.measureText(test).width > maxW) { lines.push(line); line = word; } else line = test;
+    });
+    if (line) lines.push(line);
+    return lines.slice(0, 3);
+  }
+  function stageReadResult() {
+    var parts = String(statusEl.textContent || "").replace(/([.!?])\s+/g, "$1\n").split("\n")
+      .map(function (s) { return s.trim(); }).filter(Boolean);
+    var hint = "", rest = [], headline = "";
+    parts.forEach(function (s) { if (/^Press /.test(s)) hint = s.replace(/[.!]+$/, ""); else rest.push(s); });
+    for (var i = rest.length - 1; i >= 0 && !headline; i--) {
+      if (/\b(win|wins|draw|solved)\b/i.test(rest[i])) headline = /^It\s/.test(rest[i]) && i > 0 ? rest[i - 1] + " " + rest[i] : rest[i];
+    }
+    if (!headline) headline = rest[1] || rest[0] || "";
+    var kind = /\bdraw\b/i.test(headline) ? "draw"
+      : (/\bcomputer\b/i.test(headline) && /\bwins?\b/i.test(headline)) || /^It wins\b/.test(headline) ? "lose"
+      : /^Solved\b/i.test(headline) ? "solved"
+      : /\bwins?\b/i.test(headline) ? "win"
+      : /^(Master|Perfect|Excellent|Very good|Good)\b/.test(headline) ? "good" : "over";
+    var titles = { draw: "DRAW", lose: "DEFEAT", solved: "SOLVED", win: "VICTORY", good: "WELL PLAYED", over: "GAME OVER" };
+    var colors = { draw: "#dfe5f2", lose: "#ff7a8a" };
+    return {
+      kind: kind, title: titles[kind], headline: headline, color: colors[kind] || stageAccent,
+      hint: hint || "Press " + stageLabel() + " to play again", best: /\bNew (personal )?best\b/i.test(parts.join(" "))
+    };
+  }
+  function stageBegin() {
+    stageAccent = (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "").trim() || "#ffd166";
+    stageEnd = null; stageWasOver = false;
+    stageIntro = REDUCED ? null : { at: now(), dur: 1500 };
+    Sound.play("start");
+  }
+  function stageFinish() {
+    var t = now(), quick = REDUCED;
+    stageEnd = { info: stageReadResult(), inAt: t + (quick ? 0 : 650), inDur: quick ? 0 : 700,
+      outAt: t + (quick ? 4500 : 4300), outDur: quick ? 0 : 700, played: false };
+  }
+  function stageDismiss() {
+    if (!stageEnd || stageProg(stageEnd.inAt, stageEnd.inDur) <= 0) return;
+    var t = now();
+    if (stageEnd.outAt > t) { stageEnd.outAt = t; stageEnd.outDur = REDUCED ? 0 : 250; }
+  }
+  canvas.addEventListener("pointerdown", stageDismiss);
+  canvas.addEventListener("keydown", stageDismiss);
+
+  function drawStageIntro() {
+    if (!stageIntro) return;
+    var p = stageProg(stageIntro.at, stageIntro.dur);
+    if (p >= 1) { stageIntro = null; return; }
+    var m = Math.min(W, H), cx = W / 2, cy = H / 2, R = Math.sqrt(W * W + H * H) / 2;
+    var open = easeOut(clamp((p - 0.3) / 0.7, 0, 1)), r = open * R * 1.05;
+    g.save();
+    g.fillStyle = "rgba(3, 5, 12, 0.9)";
+    g.beginPath();
+    g.rect(0, 0, W, H);
+    if (r > 0.5) { g.moveTo(cx + r, cy); g.arc(cx, cy, r, 0, Math.PI * 2); }
+    g.fill("evenodd");
+    if (r > 0.5) {
+      g.globalAlpha = 1 - open;
+      glow(stageAccent, 26);
+      g.strokeStyle = stageAccent; g.lineWidth = 2 + 5 * (1 - open);
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+    }
+    var ta = p < 0.12 ? p / 0.12 : 1 - clamp((p - 0.45) / 0.3, 0, 1);
+    if (ta > 0) {
+      var sc = 1.18 - 0.18 * easeOut(clamp(p / 0.45, 0, 1));
+      g.globalAlpha = ta;
+      g.translate(cx, cy); g.scale(sc, sc);
+      g.textAlign = "center"; g.textBaseline = "middle";
+      var fs = stageFit(stageTitle(), "800", clamp(m * 0.11, 28, 84), 16, W * 0.82);
+      glow(stageAccent, 30);
+      g.fillStyle = "#ffffff";
+      g.fillText(stageTitle(), 0, -fs * 0.22);
+      var ss = stageFit(stageLabel().toUpperCase(), "600", clamp(m * 0.032, 11, 20), 10, W * 0.8);
+      glow(stageAccent, 14);
+      g.fillStyle = stageAccent;
+      g.fillText(stageLabel().toUpperCase(), 0, fs * 0.5 + ss * 0.4);
+      g.globalAlpha = ta * 0.8; g.lineWidth = 2; g.strokeStyle = stageAccent;
+      var lw = Math.min(W * 0.5, fs * 3) * easeOut(clamp(p / 0.4, 0, 1));
+      g.beginPath(); g.moveTo(-lw / 2, fs * 0.3); g.lineTo(lw / 2, fs * 0.3); g.stroke();
+    }
+    g.restore();
+  }
+
+  function drawStageEnd() {
+    if (!stageEnd) return;
+    var a = stageProg(stageEnd.inAt, stageEnd.inDur), b = stageProg(stageEnd.outAt, stageEnd.outDur);
+    if (a <= 0) return;
+    if (b >= 1) { stageEnd = null; return; }
+    var info = stageEnd.info, m = Math.min(W, H), cx = W / 2, cy = H / 2;
+    if (!stageEnd.played) {
+      stageEnd.played = true;
+      Sound.play("finish");
+      if (info.kind !== "lose") burst(cx, cy, [info.color, "#ffffff", "#ffd166"], 44, 0.7);
+    }
+    var e = easeOut(a), vis = e * (1 - stageEase(b));
+    g.save();
+    g.globalAlpha = vis * 0.6;
+    g.fillStyle = "rgb(4, 6, 14)";
+    g.fillRect(0, 0, W, H);
+    g.globalAlpha = vis;
+    var bw = Math.min(W * 0.9, 620), pad = clamp(m * 0.04, 12, 28), maxText = bw - pad * 2;
+    var fs = stageFit(info.title, "800", clamp(m * 0.1, 26, 72), 16, maxText);
+    var hs = stageFit(info.headline, "600", clamp(m * 0.036, 12, 22), 12, Infinity);
+    var lines = stageWrap(info.headline, maxText);
+    var ss = clamp(m * 0.027, 11, 16);
+    var bh = pad * 2 + fs + hs * 0.6 + lines.length * hs * 1.3 + ss * 1.8 + (info.best ? ss * 1.6 : 0);
+    var sc = 0.86 + 0.14 * e;
+    g.translate(cx, cy + (1 - e) * 24); g.scale(sc, sc);
+    var x = -bw / 2, y = -bh / 2;
+    dropShadow("rgba(0, 0, 0, 0.6)", 30, 10);
+    var bg = g.createLinearGradient(0, y, 0, y + bh);
+    bg.addColorStop(0, "rgba(28, 32, 54, 0.95)"); bg.addColorStop(1, "rgba(10, 12, 24, 0.95)");
+    roundRect(x, y, bw, bh, Math.min(24, bh / 4));
+    g.fillStyle = bg; g.fill();
+    glow(info.color, 18);
+    g.lineWidth = 2; g.strokeStyle = info.color; g.stroke();
+    g.save();
+    roundRect(x, y, bw, bh, Math.min(24, bh / 4)); g.clip();
+    g.shadowColor = "transparent";
+    var sp = stageProg(stageEnd.inAt + stageEnd.inDur * 0.5, REDUCED ? 0 : 900);
+    if (sp > 0 && sp < 1) {
+      var sx = x - 120 + (bw + 240) * stageEase(sp);
+      var shine = g.createLinearGradient(sx - 90, 0, sx + 90, 0);
+      shine.addColorStop(0, "rgba(255, 255, 255, 0)"); shine.addColorStop(0.5, "rgba(255, 255, 255, 0.22)"); shine.addColorStop(1, "rgba(255, 255, 255, 0)");
+      g.fillStyle = shine; g.fillRect(x, y, bw, bh);
+    }
+    g.restore();
+    g.textAlign = "center"; g.textBaseline = "middle";
+    var ty = y + pad + fs / 2;
+    stageFit(info.title, "800", fs, fs, Infinity);
+    glow(info.color, 26); g.fillStyle = info.color;
+    g.fillText(info.title, 0, ty);
+    ty += fs / 2 + hs * 0.6;
+    g.font = "600 " + hs + "px system-ui, sans-serif";
+    glow("rgba(0, 0, 0, 0.5)", 6); g.fillStyle = "#f4f6ff";
+    lines.forEach(function (line) { ty += hs * 0.65; g.fillText(line, 0, ty); ty += hs * 0.65; });
+    if (info.best) {
+      ty += ss * 0.8;
+      g.font = "700 " + ss + "px system-ui, sans-serif";
+      glow("rgba(255, 209, 102, 0.8)", 12); g.fillStyle = "#ffd166";
+      g.fillText("★ NEW BEST ★", 0, ty);
+      ty += ss * 0.8;
+    }
+    ty += ss;
+    stageFit(info.hint, "500", ss, 10, maxText);
+    g.shadowColor = "transparent"; g.fillStyle = "rgba(220, 226, 255, 0.72)";
+    g.fillText(info.hint, 0, ty);
+    g.restore();
+  }
+
+  function drawStage() {
+    var ended = stageIsOver();
+    if (ended && !stageWasOver) stageFinish();
+    else if (!ended && stageWasOver) stageEnd = null;
+    stageWasOver = ended;
+    drawStageIntro();
+    drawStageEnd();
+  }
+
+  restart = (function (base) {
+    return function () { base(); stageBegin(); };
+  })(restart);
 
   $("restart").addEventListener("click", restart);
   modeEl.addEventListener("change", restart);

@@ -47,6 +47,8 @@ Music and sound effects begin after your first click, tap or key press, because 
 
 When all six pits on either side are empty, the game ends. Each player adds the gems left on their own side to their store. The player with more gems in their store wins; equal stores are a draw.
 
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.
+
 ## Computer opponent
 
 When you play the computer, you are Player 1. The computer searches several moves ahead with alpha-beta minimax, takes extra turns into account, and tries to maximise its store lead over yours. A little randomness breaks ties, so games vary.

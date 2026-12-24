@@ -43,6 +43,8 @@ Music and sound effects begin after your first click, tap or key press, because 
 
 The game ends when all 60 lines are drawn. The player with more boxes wins. With 25 boxes, a standard game can't end in a tie.
 
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.
+
 ## Computer opponent
 
 The computer always takes boxes that are ready to close. Otherwise it plays lines that don't hand you a third side. When every move gives something away, it picks the line that lets you take the fewest boxes in a row. It doesn't use advanced chain-sacrifice tricks, so you can beat it with chain control.

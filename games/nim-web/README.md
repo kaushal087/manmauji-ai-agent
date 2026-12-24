@@ -46,6 +46,8 @@ Music and sound effects begin after your first click, tap or key press, because 
 
 The game ends when the last crystal is taken, and the player who took it wins. A win tally for the session appears below the board.
 
+Each new game opens with an animated title reveal and a rising chime. When the game ends, a result banner sweeps in with a shimmer sound and fades after a few seconds; click the board or press a key to dismiss it sooner. With *reduce motion* on, the title reveal is skipped and the banner appears without animation.
+
 ## Computer opponents
 
 - **Expert** uses the classic nim-sum strategy. It XORs the row sizes and always moves to a position with nim-sum zero when it can. When the computer moves first, the opening position already has nim-sum zero, so careful play can beat it.
