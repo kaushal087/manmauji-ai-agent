@@ -5,6 +5,10 @@ animated marks, a light-trail win line, particle celebrations, and an
 original generated soundtrack. Play a friend on the same device or take on
 the computer.
 
+## Play online
+
+Play it in your browser: <https://tic-tac-toe-web-peach.vercel.app>
+
 ## Requirements
 
 Any modern browser (Chrome, Edge, Firefox, or Safari) with JavaScript

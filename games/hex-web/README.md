@@ -2,6 +2,10 @@
 
 Hex is the classic connection game played on a rhombus of hexagonal cells. Ruby tries to link the glowing top and bottom edges, and Sapphire tries to link the left and right edges. Every cell you take also blocks your opponent, and the game can never end in a draw. This edition includes faceted gem stones, placement ripples, an animated winning chain, three board sizes, a computer opponent, and an original Web Audio soundtrack.
 
+## Play online
+
+Play it in your browser: <https://hex-web-sigma.vercel.app>
+
 ## Requirements
 
 - A modern desktop or mobile browser, such as Chrome, Edge, Firefox or Safari.

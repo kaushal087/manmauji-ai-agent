@@ -5,6 +5,10 @@ surface, and obsidian and pearl discs. Captured discs flip in a ripple
 outward from each move, and the table has its own original soundtrack. Play
 against the computer or a friend on the same device.
 
+## Play online
+
+Play it in your browser: <https://reversi-web-tawny.vercel.app>
+
 ## Requirements
 
 Any modern browser (Chrome, Edge, Firefox, or Safari) with JavaScript

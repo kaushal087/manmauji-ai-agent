@@ -2,6 +2,10 @@
 
 Breakthrough is a modern abstract strategy game played on a carved walnut-and-sandstone board. Ivory and Obsidian each advance a phalanx of sixteen stones one square at a time, and the first to slip a stone onto the enemy's home row wins. This edition includes sliding moves, shattering captures, legal-move hints, a searching computer opponent, and an original Web Audio soundtrack.
 
+## Play online
+
+Play it in your browser: <https://breakthrough-web-one.vercel.app>
+
 ## Requirements
 
 - A modern desktop or mobile browser, such as Chrome, Edge, Firefox or Safari.

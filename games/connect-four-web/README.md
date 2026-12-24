@@ -4,6 +4,10 @@ A high-resolution browser version of the classic vertical connection game.
 Glossy ruby and gold discs bounce into a lacquered board, winning lines
 glow, and an original soundtrack plays while you think.
 
+## Play online
+
+Play it in your browser: <https://connect-four-web-murex.vercel.app>
+
 ## Requirements
 
 Any modern browser (Chrome, Edge, Firefox, or Safari) with JavaScript

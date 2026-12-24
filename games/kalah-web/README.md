@@ -2,6 +2,10 @@
 
 Kalah is a classic mancala sowing game. Pick up all the glass gems in one of your pits, drop them one at a time around a carved wooden board, and try to fill your store faster than your opponent. This edition includes animated gems, capture effects, an original Web Audio soundtrack, and a computer opponent.
 
+## Play online
+
+Play it in your browser: <https://kalah-web.vercel.app>
+
 ## Requirements
 
 - A modern desktop or mobile browser, such as Chrome, Edge, Firefox or Safari.

@@ -2,6 +2,10 @@
 
 This is the classic sliding-tile puzzle. Numbered tiles together form one aurora-over-mountains picture, and you slide them back into order using the single gap. This edition offers three board sizes, smooth sliding animation, a move counter and timer, best scores saved for each size, and an original Web Audio soundtrack.
 
+## Play online
+
+Play it in your browser: <https://fifteen-puzzle-web.vercel.app>
+
 ## Requirements
 
 - A modern desktop or mobile browser, such as Chrome, Edge, Firefox or Safari.

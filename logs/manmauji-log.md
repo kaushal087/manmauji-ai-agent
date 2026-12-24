@@ -70,3 +70,8 @@
 - Read back Hex. Every `$("…")` ID in `game.js`, including `size`, exists in `index.html`, and no external URLs are used. Fixed the edge-outline vertex order during review. The README's open command and controls match the code.
 - Verified that all 10 `games/*-web/` folders contain `index.html`, `style.css`, `game.js` and `README.md`.
 - Run 2 summary: added 10 browser editions (tic-tac-toe, connect-four, reversi, kalah, nim, fifteen-puzzle, peg-solitaire, dots-and-boxes, breakthrough, hex). The collection now has 10 terminal games and 10 browser games. Verification used file readback and search only; no game was run in a browser and no tests were run. One rule breach (a read-only `tail` command) is recorded above.
+
+## Deployment
+
+- Deployed all 10 `games/*-web` folders to Vercel as separate projects with `vercel deploy --prod`. Each production address returned HTTP 200 for `index.html`, `game.js` and `style.css`.
+- Added a "Play online" section with the live address to each `games/*-web/README.md`.

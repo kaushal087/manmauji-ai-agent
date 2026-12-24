@@ -2,6 +2,10 @@
 
 This is the classic pencil-and-paper game on a glowing blueprint grid. Players take turns joining neighbouring dots with neon lines. Close the fourth side of a box to claim it and move again. This edition includes animated lines that draw themselves, boxes that pop into place, move previews, a chain-aware computer opponent, and an original Web Audio soundtrack.
 
+## Play online
+
+Play it in your browser: <https://dots-and-boxes-web.vercel.app>
+
 ## Requirements
 
 - A modern desktop or mobile browser, such as Chrome, Edge, Firefox or Safari.

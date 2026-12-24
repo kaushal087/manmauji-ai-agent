@@ -2,6 +2,10 @@
 
 This is the classic single-player jumping puzzle on the English 33-hole cross board. Glass marbles sit in a round green stone board. You jump them over one another, and each captured marble rolls into the groove around the edge. Try to finish with just one. This edition includes smooth jump arcs, hints for legal targets, unlimited undo, a saved best result, and an original Web Audio soundtrack.
 
+## Play online
+
+Play it in your browser: <https://peg-solitaire-web.vercel.app>
+
 ## Requirements
 
 - A modern desktop or mobile browser, such as Chrome, Edge, Firefox or Safari.

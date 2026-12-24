@@ -2,6 +2,10 @@
 
 Nim is an old strategy game about taking objects. Four rows of glowing crystals float against a starry sky. Players take turns removing crystals, and whoever takes the very last crystal wins. This edition includes animated crystals, sparkle effects, an original Web Audio soundtrack, and two computer opponents.
 
+## Play online
+
+Play it in your browser: <https://nim-web-gamma.vercel.app>
+
 ## Requirements
 
 - A modern desktop or mobile browser, such as Chrome, Edge, Firefox or Safari.
