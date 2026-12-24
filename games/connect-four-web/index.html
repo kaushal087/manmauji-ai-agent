@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four in a Row · Manmauji</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1 class="title">Four in a Row</h1>
+      <p class="tagline">Drop ruby and gold discs and connect four.</p>
+    </header>
+
+    <div class="toolbar" role="group" aria-label="Game options">
+      <label for="mode">Opponent</label>
+      <select id="mode">
+        <option value="ai">Computer</option>
+        <option value="pvp">Two players</option>
+      </select>
+      <button id="restart" type="button">New game</button>
+      <button id="rules-toggle" type="button" aria-expanded="false" aria-controls="rules">Rules</button>
+    </div>
+
+    <div class="toolbar" role="group" aria-label="Audio settings">
+      <label><input id="music-toggle" type="checkbox"> Music</label>
+      <label><input id="sound-toggle" type="checkbox"> Sound effects</label>
+      <label>Volume <input id="volume" type="range" min="0" max="100" step="1"></label>
+    </div>
+
+    <div class="stage">
+      <canvas id="board" tabindex="0" role="application" aria-roledescription="game board"
+        aria-label="Four in a row board with seven columns. Left and right arrows choose a column, Enter, Space, or Down arrow drops a disc, number keys 1 to 7 drop directly."
+        aria-describedby="status"></canvas>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="score" class="score"></p>
+    <p class="hint">Click or tap a column to drop. Keyboard: ← → choose, Enter / Space / ↓ drop, 1–7 drop in that column.</p>
+
+    <section id="rules" class="rules" hidden aria-labelledby="rules-title">
+      <h2 id="rules-title">How to play</h2>
+      <ul>
+        <li>Ruby moves first, then players alternate.</li>
+        <li>On your turn, choose a column that is not full. Your disc falls to the lowest empty space in it.</li>
+        <li>Line up four of your discs across, up and down, or on either diagonal to win.</li>
+        <li>If all 42 spaces fill without a line of four, the game is a draw.</li>
+        <li>Against the computer you play Ruby and the computer plays Gold.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

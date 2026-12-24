@@ -1,6 +1,9 @@
 # Manmauji
 
-Manmauji is a GitHub Copilot agent that builds classic board games.
+Manmauji is a GitHub Copilot agent that builds polished browser board games
+with high-resolution canvas graphics, animations, and original music and sound
+effects. Each game runs offline in any modern browser, with no installs or
+build step.
 
 ## Run it
 
@@ -16,20 +19,37 @@ Manmauji is a GitHub Copilot agent that builds classic board games.
 4. Approve this repository folder when it first asks to read or edit files
    (see [Let it run without prompts](#let-it-run-without-prompts)).
 5. Watch progress live in Copilot Chat. A record is also saved in
-   `logs/manmauji-log.md`. When it finishes, play a game:
+   `logs/manmauji-log.md`. When it finishes, open a game's `index.html` in a
+   browser, or run this from the repository root on macOS:
 
    ```sh
-   cd games/<game-folder>
-   python3 play.py
+   open games/<game-folder>/index.html
    ```
+
+   Click once to enable audio, because browsers block sound until you
+   interact with the page.
 
 The agent uses your signed-in Copilot plan and its normal usage limits. No
 separate API key, Docker, or Ollama is required.
 
-Manmauji aims to build at least ten games in `games/`, each with a `play.py`
-and a `README.md` explaining how to run it with `python3`. Run it again to
-continue or add more games. It chooses the games without asking for approval;
-normal Copilot permission prompts still apply.
+Manmauji aims to keep at least ten browser games in `games/`. Each game folder
+contains `index.html`, `style.css`, `game.js`, and a `README.md`; folders
+missing any of these are reported as incomplete and don't count. Each game
+includes:
+
+- legal-move checking, win and draw detection, restart, and an in-game rules
+  panel
+- local two-player mode and a computer opponent for competitive games
+- canvas graphics scaled for Retina and 4K displays, with responsive layouts,
+  move animations, and win effects
+- original background music and sound effects generated with the Web Audio API,
+  with music and sound toggles and a volume control
+- mouse, touch, and keyboard controls, plus reduced-motion support
+
+Older terminal games with only `play.py` remain playable with `python3 play.py`
+from their folders. They do not count toward the browser-game target. Run
+Manmauji again to continue or add more games. It chooses the games without
+asking for approval; normal Copilot permission prompts still apply.
 
 Each run shows major steps in chat as they happen: the starting game count and
 target, each game chosen and written, verification results, and any problems or

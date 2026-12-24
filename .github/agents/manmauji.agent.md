@@ -1,6 +1,6 @@
 ---
 name: Manmauji
-description: Autonomously build and document classic board games in this repository.
+description: Autonomously build and document polished browser board games with HD visuals and original music in this repository.
 tools: ['read', 'search', 'edit', 'execute']
 ---
 
